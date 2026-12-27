@@ -3,23 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17251f">
+<meta name="theme-color" content="#101914">
 <title>Training Mattutino – Spalle</title>
 <style>
 :root{color-scheme:dark;--bg:#101914;--panel:#1b2922;--muted:#b7c5bc;--accent:#d7e8a4;--ink:#f4f7f2}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#203329,#101914 60%);color:var(--ink);font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#203329,#101914 60%);color:var(--ink);font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
 main{max-width:620px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}h1{font-size:25px;margin:0} .tag{font-size:12px;color:#dce8d9;border:1px solid #53675a;border-radius:20px;padding:6px 10px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+h1{font-size:25px;margin:0}.tag{font-size:12px;color:#dce8d9;border:1px solid #53675a;border-radius:20px;padding:6px 10px}
 .card{background:rgba(27,41,34,.96);border:1px solid #405448;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 30px #0003}
 .kicker{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 h2{font-size:23px;margin:8px 0 10px}p{line-height:1.45;color:#e0e8e1;margin:8px 0}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{background:#304238;border-radius:999px;padding:7px 11px;font-size:14px;color:#e9f1e8}
-.big{width:100%;border:0;border-radius:18px;background:var(--accent);color:#18231c;font-weight:800;font-size:25px;padding:21px 16px;margin-top:12px;min-height:72px}
+.big{width:100%;border:0;border-radius:18px;background:var(--accent);color:#18231c;font-weight:800;font-size:25px;padding:21px 16px;margin-top:12px;min-height:76px}
 .secondary{background:#31453a;color:#f5f8f4;border:1px solid #64796b;font-size:17px;padding:14px;border-radius:14px;width:100%;margin-top:10px}
 .timer{font-size:64px;font-weight:800;text-align:center;letter-spacing:-2px;margin:14px 0;color:var(--accent);font-variant-numeric:tabular-nums}
 .progress{height:8px;background:#35463c;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:var(--accent);transition:width .3s}
-.small{font-size:14px;color:var(--muted)}.hidden{display:none!important}.cue{font-size:19px;min-height:58px}.exercise-art{height:150px;border-radius:15px;background:#25372d;display:flex;align-items:center;justify-content:center;margin:14px 0;overflow:hidden}
-.exercise-art svg{width:100%;height:100%;max-width:300px}.row{display:flex;gap:10px}.row>*{flex:1}
+.small{font-size:14px;color:var(--muted)}.hidden{display:none!important}
+.exercise-art{height:150px;border-radius:15px;background:#25372d;display:flex;align-items:center;justify-content:center;margin:14px 0;overflow:hidden}
+.exercise-art svg{width:100%;height:100%;max-width:300px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+#repNumber{font-size:clamp(110px,32vw,190px);font-weight:850;line-height:1;text-align:center;color:var(--accent);font-variant-numeric:tabular-nums;margin:28px 0 18px;min-height:1.05em}
+#workLabel{text-align:center;color:var(--muted);font-size:14px;min-height:1.4em}
 button:focus-visible{outline:3px solid white;outline-offset:3px}
 footer{text-align:center;color:#8fa196;font-size:12px;margin:22px 0}
 </style>
@@ -30,9 +36,9 @@ footer{text-align:center;color:#8fa196;font-size:12px;margin:22px 0}
 <section class="card" id="intro">
  <div class="kicker">Programma guidato</div>
  <h2>Spalle: stabilità e resistenza</h2>
- <p>Una routine mattutina leggera per resistenza, controllo e stabilità delle spalle, utile come preparazione fisica generale al tiro. Esegui i movimenti lentamente e senza dolore. Non arrivare allo sfinimento.</p>
+ <p>Routine leggera e controllata. Esegui i movimenti senza dolore e senza arrivare allo sfinimento.</p>
  <div class="meta"><span class="pill">⏱ circa 15–20 min</span><span class="pill">🏋️ 1–2 kg al massimo</span><span class="pill">Riscaldamento + 6 esercizi</span></div>
- <p class="small">La voce guida usa la sintesi vocale disponibile sul telefono. Regola il volume prima di iniziare.</p>
+ <p class="small">La guida usa la voce italiana disponibile sul tuo iPhone. Alza il volume prima di iniziare.</p>
  <button class="big" id="start">INIZIA LA SESSIONE</button>
 </section>
 <section class="card hidden" id="stage">
@@ -41,85 +47,90 @@ footer{text-align:center;color:#8fa196;font-size:12px;margin:22px 0}
  <div class="exercise-art" id="art"></div>
  <p id="description"></p>
  <div class="meta" id="details"></div>
- <p class="cue" id="cue"></p>
+ <p id="cue"></p>
+ <div id="repNumber" class="hidden">1</div>
+ <div id="workLabel"></div>
  <div class="timer" id="timer">00:00</div>
  <div class="progress"><div class="bar" id="bar"></div></div>
- <p class="small" id="status">Leggi le indicazioni e preparati.</p>
+ <p class="small" id="status">Ascolta le istruzioni e preparati.</p>
  <button class="big" id="ready">SONO PRONTO – VIA</button>
  <div class="row"><button class="secondary" id="pause">PAUSA</button><button class="secondary" id="repeat">RIPETI ISTRUZIONI</button></div>
  <button class="secondary" id="next">SALTA / PROSEGUI</button>
 </section>
 <section class="card hidden" id="done">
  <div class="kicker">Sessione completata</div><h2>Ottimo lavoro.</h2>
- <p>Hai terminato la routine. Se avverti dolore o fastidio persistente, interrompi e chiedi un parere a un professionista.</p>
+ <p>Hai terminato la routine. Se avverti dolore o fastidio persistente, interrompi.</p>
  <button class="big" onclick="location.reload()">RICOMINCIA</button>
 </section>
 <footer>Routine generale • Adatta carichi e ampiezza al tuo comfort</footer>
 </main>
 <script>
 const items=[
- {n:"0. Riscaldamento",d:"In piedi, rilassa le spalle. Fai piccoli cerchi con le braccia, poi porta lentamente le scapole indietro e in basso. Respira regolarmente.",m:"2 minuti",w:"Nessun peso",kind:"time",secs:120,cues:["Cerchi piccoli e controllati.","Spalle lontane dalle orecchie.","Respira, senza forzare il movimento."]},
- {n:"1. Alzate laterali",d:"In piedi, braccia lungo i fianchi. Solleva le braccia lateralmente fino a un'altezza comoda, senza superare la linea delle spalle. Scendi lentamente.",m:"1–2 serie × 8–10",w:"A corpo libero; poi 1 kg se facile",kind:"reps",sets:2,reps:10,rest:40,cues:["Gomiti morbidi, polsi neutri.","Non slanciare e non inarcare la schiena.","Sali con controllo, scendi lentamente."]},
- {n:"2. Alzate frontali",d:"Porta un braccio alla volta in avanti fino all'altezza della spalla, poi abbassalo lentamente. Alterna i lati.",m:"1–2 serie × 8–10",w:"A corpo libero; poi 1 kg se facile",kind:"reps",sets:2,reps:10,rest:40,cues:["Addome leggermente attivo.","Non compensare inclinando il busto.","Fermati all'altezza della spalla o prima."]},
- {n:"3. Aperture posteriori",d:"Inclina il busto in avanti mantenendo la schiena neutra. Apri le braccia lateralmente con gomiti morbidi e torna lentamente.",m:"1–2 serie × 8–10",w:"A corpo libero; poi 1 kg se facile",kind:"reps",sets:2,reps:10,rest:45,cues:["Collo rilassato e schiena neutra.","Apri senza strappare.","Usa un movimento corto e controllato."]},
- {n:"4. Rematore con appoggio",d:"Appoggia una mano a un supporto stabile. Con l'altra tira il manubrio verso il fianco, poi distendi lentamente. Cambia lato.",m:"1–2 serie × 10–12 per lato",w:"2 kg",kind:"reps",sets:2,reps:10,rest:45,cues:["Tira il gomito verso il fianco.","Evita di ruotare il busto.","Spalla lontana dall'orecchio."]},
- {n:"5. Rotazione esterna",d:"Tieni il gomito vicino al fianco, piegato a 90 gradi. Ruota lentamente l'avambraccio verso l'esterno senza staccare il gomito dal corpo.",m:"2 serie × 12–15",w:"Senza peso",kind:"reps",sets:2,reps:12,rest:40,cues:["Gomito fermo contro il fianco.","Movimento piccolo e lento.","Non forzare il limite articolare."]},
- {n:"6. Tenuta isometrica",d:"Solleva il braccio nella posizione di mira, senza peso. Mantieni il busto stabile e respira. Abbassa prima che compaia tremore marcato o perdita di controllo.",m:"2–3 tenute × 15–20 secondi",w:"Senza peso",kind:"hold",sets:2,reps:20,rest:45,cues:["Braccio stabile, spalla rilassata.","Respira normalmente: non trattenere il fiato.","Interrompi se compare dolore o formicolio."]}
+ {n:"0. Riscaldamento",d:"In piedi, rilassa le spalle. Fai piccoli cerchi con le braccia, poi porta lentamente le scapole indietro e in basso. Respira regolarmente.",m:"2 minuti",w:"Nessun peso",kind:"time",secs:120,cues:["Cerchi piccoli e controllati.","Spalle lontane dalle orecchie.","Respira senza forzare."]},
+ {n:"1. Alzate laterali",d:"In piedi, braccia lungo i fianchi. Solleva le braccia lateralmente fino a un'altezza comoda, poi scendi lentamente.",m:"2 serie × 10",w:"A corpo libero; poi 1 kg se facile",kind:"reps",sets:2,reps:10,rest:40,voice:["sale","scende"],prep:"Gomiti morbidi, polsi neutri. Non slanciare e non inarcare la schiena."},
+ {n:"2. Alzate frontali alternate",d:"Porta un braccio alla volta in avanti fino all'altezza della spalla, poi abbassalo lentamente. Alterna i lati.",m:"2 serie × 10",w:"A corpo libero; poi 1 kg se facile",kind:"reps",sets:2,reps:10,rest:40,voice:["avanti","ritorna"],prep:"Alterna le braccia. Fermati all'altezza della spalla o prima."},
+ {n:"3. Aperture posteriori",d:"Inclina il busto in avanti mantenendo la schiena neutra. Apri le braccia lateralmente e torna lentamente.",m:"2 serie × 10",w:"A corpo libero; poi 1 kg se facile",kind:"reps",sets:2,reps:10,rest:45,voice:["apri","chiudi"],prep:"Collo rilassato e schiena neutra. Apri senza strappare."},
+ {n:"4. Rematore con appoggio",d:"Appoggia una mano a un supporto stabile. Con l'altra tira il manubrio verso il fianco, poi distendi lentamente. Cambia lato.",m:"2 serie × 10 per lato",w:"2 kg",kind:"reps",sets:2,reps:10,rest:45,voice:["tira","distendi"],prep:"Tira il gomito verso il fianco. Evita di ruotare il busto."},
+ {n:"5. Rotazione esterna",d:"Tieni il gomito vicino al fianco, piegato a 90 gradi. Ruota lentamente l'avambraccio verso l'esterno e ritorna.",m:"2 serie × 12",w:"Senza peso",kind:"reps",sets:2,reps:12,rest:40,voice:["ruota fuori","ritorna"],prep:"Gomito fermo contro il fianco. Movimento piccolo e lento."},
+ {n:"6. Tenuta isometrica",d:"Solleva il braccio senza peso e mantieni la posizione respirando normalmente. Abbassa prima di perdere il controllo.",m:"2 tenute × 20 secondi",w:"Senza peso",kind:"hold",sets:2,reps:20,rest:45,voice:["mantieni la posizione"],prep:"Braccio stabile, spalla rilassata. Respira normalmente."}
 ];
-let idx=0,set=1,phase="intro",remaining=0,interval=null,paused=false,rep=0;
+let idx=0,set=1,phase="intro",interval=null,paused=false,rep=0,elapsed=0,remaining=0;
 const $=id=>document.getElementById(id);
-function speak(t){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="it-IT";u.rate=.92;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang.startsWith("it")&&/female|alice|elsa|google italiano/i.test(x.name))||vs.find(x=>x.lang.startsWith("it"));if(v)u.voice=v;speechSynthesis.speak(u)}
-function art(){return `<svg viewBox="0 0 300 150" role="img" aria-label="Schema stilizzato del movimento"><circle cx="150" cy="27" r="13" fill="#d7e8a4"/><path d="M150 42 L150 91 M150 53 L105 68 M150 53 L195 68 M150 91 L122 133 M150 91 L178 133" stroke="#d7e8a4" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M105 68 L84 42 M195 68 L216 42" stroke="#a9c5b0" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M75 35 L87 25 M225 35 L213 25" stroke="#a9c5b0" stroke-width="3" stroke-linecap="round"/></svg>`}
+function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="it-IT";u.rate=.88;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang.toLowerCase().startsWith("it")&&/female|alice|elsa|google italiano|paola/i.test(x.name))||vs.find(x=>x.lang.toLowerCase().startsWith("it"));if(v)u.voice=v;speechSynthesis.speak(u)}
+function art(){return `<svg viewBox="0 0 300 150" role="img" aria-label="Schema del movimento"><circle cx="150" cy="27" r="13" fill="#d7e8a4"/><path d="M150 42 L150 91 M150 53 L105 68 M150 53 L195 68 M150 91 L122 133 M150 91 L178 133" stroke="#d7e8a4" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M105 68 L84 42 M195 68 L216 42" stroke="#a9c5b0" stroke-width="7" stroke-linecap="round"/></svg>`}
 function load(){
  clearInterval(interval);phase="brief";let x=items[idx];$("stage").classList.remove("hidden");$("intro").classList.add("hidden");$("done").classList.add("hidden");
  $("stepLabel").textContent=idx===0?"FASE 0 • RISCALDAMENTO":`ESERCIZIO ${idx} DI 6 • SERIE ${set} DI ${x.sets}`;
  $("name").textContent=x.n;$("art").innerHTML=art();$("description").textContent=x.d;
  $("details").innerHTML=`<span class="pill">${x.m}</span><span class="pill">${x.w}</span>`;
+ $("repNumber").classList.add("hidden");$("timer").classList.remove("hidden");$("workLabel").textContent="";
  $("timer").textContent=x.kind==="time"?"02:00":x.kind==="hold"?"00:20":`0/${x.reps}`;
- $("bar").style.width="0%";$("status").textContent="Ascolta le istruzioni. Poi premi il grande pulsante per iniziare.";
- $("cue").textContent=x.cues[0];$("ready").textContent="SONO PRONTO – VIA";$("ready").disabled=false;
+ $("bar").style.width="0%";$("status").textContent="Ascolta la guida. Quando sei pronto, premi VIA.";
+ $("cue").textContent=x.prep||x.cues[0];$("ready").textContent="SONO PRONTO – VIA";$("ready").disabled=false;
  speak(`${x.n}. ${x.d} Obiettivo: ${x.m}. Carico: ${x.w}. Quando sei pronto, premi il pulsante VIA.`);
 }
 function startPhase(){
- let x=items[idx];$("ready").disabled=true;
- speak("Tre. Due. Uno. Iniziamo.");
- let c=3;$("timer").textContent="0"+c;
+ $("ready").disabled=true;speak("Tre. Due. Uno. Iniziamo.");let c=3;$("timer").textContent="0"+c;
  let count=setInterval(()=>{c--;if(c>0)$("timer").textContent="0"+c;else{clearInterval(count);beginExercise();}},1000);
 }
 function beginExercise(){
- let x=items[idx];phase="work";remaining=x.kind==="time"?x.secs:x.kind==="hold"?x.reps:0;rep=0;
- $("status").textContent=x.kind==="time"?"Riscaldamento in corso":x.kind==="hold"?"Mantieni la posizione":"Completa le ripetizioni lentamente";
- let elapsed=0;let cueIndex=0;
- speak(x.cues[0]);
+ let x=items[idx];phase="work";remaining=x.kind==="time"?x.secs:x.kind==="hold"?x.reps:0;rep=0;elapsed=0;
+ if(x.kind==="reps"){$("repNumber").classList.remove("hidden");$("repNumber").textContent="1";$("timer").classList.add("hidden");$("description").classList.add("hidden");$("art").classList.add("hidden");$("details").classList.add("hidden");$("cue").classList.add("hidden");$("workLabel").textContent="";$("status").textContent="";}
+ else $("status").textContent=x.kind==="time"?"Riscaldamento in corso":"Mantieni la posizione";
+ if(x.kind==="reps")speak("Inizia. Uno. "+x.voice.join("… ") );
+ else speak(x.cues[0]);
  interval=setInterval(()=>{
-  if(paused)return;elapsed++;
+  if(paused)return;
   if(x.kind==="time"||x.kind==="hold"){
    remaining--;let mm=String(Math.floor(remaining/60)).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");$("timer").textContent=mm+":"+ss;
    $("bar").style.width=(100*(1-remaining/(x.kind==="time"?x.secs:x.reps)))+"%";
-   if(elapsed%20===0){cueIndex=(cueIndex+1)%x.cues.length;speak(x.cues[cueIndex]);}
+   if(remaining%20===0&&x.kind==="time")speak(x.cues[Math.floor((x.secs-remaining)/20)%x.cues.length]);
    if(remaining<=0)finishSet();
   }else{
-   $("timer").textContent=`${rep}/${x.reps}`;$("bar").style.width=(100*rep/x.reps)+"%";
-   if(elapsed%5===0){cueIndex=(cueIndex+1)%x.cues.length;speak(x.cues[cueIndex]);}
-   if(elapsed>=x.reps*4){rep++;elapsed=0;if(rep>=x.reps)finishSet();else $("timer").textContent=`${rep}/${x.reps}`;}
+   elapsed++;
+   if(elapsed===2)speak(x.voice[1]);
+   if(elapsed>=4){rep++;elapsed=0;if(rep>=x.reps)finishSet();else{$("repNumber").textContent=String(rep+1);speak(`${italianNumber(rep+1)}. ${x.voice.join("… ")}`);}}
+   $("bar").style.width=(100*(rep+elapsed/4)/x.reps)+"%";
   }
  },1000);
 }
+function italianNumber(n){return ["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici","tredici","quattordici","quindici"][n]||String(n)}
 function finishSet(){
- clearInterval(interval);let x=items[idx];phase="rest";$("ready").disabled=false;$("ready").textContent="SONO PRONTO – VIA";
+ clearInterval(interval);let x=items[idx];phase="rest";
+ $("ready").disabled=true;$("ready").textContent="ATTENDI IL RECUPERO";
  if(x.kind==="time"){advance();return;}
- if(set>=x.sets){speak("Serie completata. Recupero.");set=1;advance();return;}
- speak(`Serie ${set} completata. Recupero ${x.rest} secondi. Durante il recupero: ${x.cues.join(" ")}`);
+ if(set>=x.sets){speak("Serie completata.");set=1;advance();return;}
  let r=x.rest;$("status").textContent="Recupero: riposa. Il conto alla rovescia è solo visivo.";
- $("timer").textContent="00:"+String(r).padStart(2,"0");$("bar").style.width="0%";
+ $("timer").classList.remove("hidden");$("repNumber").classList.add("hidden");$("timer").textContent="00:"+String(r).padStart(2,"0");$("bar").style.width="0%";
+ speak(`Serie ${set} completata. Recupera. Per la prossima serie: ${x.prep||x.cues.join(" ")}`);
  interval=setInterval(()=>{if(paused)return;r--;$("timer").textContent="00:"+String(r).padStart(2,"0");$("bar").style.width=(100*(x.rest-r)/x.rest)+"%";if(r<=0){clearInterval(interval);set++;load();}},1000);
- $("ready").textContent="ATTENDI IL RECUPERO";$("ready").disabled=true;
 }
 function advance(){idx++;if(idx>=items.length){$("stage").classList.add("hidden");$("done").classList.remove("hidden");speak("Sessione completata. Ottimo lavoro.");}else load();}
-$("start").onclick=()=>{load();};
+$("start").onclick=()=>load();
 $("ready").onclick=()=>{if(phase==="brief")startPhase();};
 $("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"RIPRENDI":"PAUSA";if(paused){speechSynthesis.cancel();$("status").textContent="In pausa";}else $("status").textContent="Sessione ripresa";};
-$("repeat").onclick=()=>{let x=items[idx];speak(`${x.n}. ${x.d} ${x.cues.join(" ")}`);};
+$("repeat").onclick=()=>{let x=items[idx];speak(`${x.n}. ${x.d} ${x.prep||x.cues.join(" ")}`);};
 $("next").onclick=()=>{clearInterval(interval);speechSynthesis.cancel();if(idx===0){idx=1;set=1;load();}else if(set<items[idx].sets){set++;load();}else{set=1;advance();}};
 </script>
-</body></html>
+</body>
+</html>
