@@ -66,12 +66,26 @@ const exercises=[
 ];
 const $=id=>document.getElementById(id);
 let config=[],idx=0,setNo=1,rep=1,elapsed=0,paused=false,phase="idle",tick=null,restLeft=0;
+function saveSettings(){
+ const values={rest:$("rest").value,exercises:exercises.map((e,i)=>({reps:$("r"+i)?.value,seconds:$("s"+i)?.value}))};
+ try{localStorage.setItem("trainingMattutinoSettings",JSON.stringify(values));}catch(err){}
+}
 function buildSettings(){
  $("settings").innerHTML=exercises.map((e,i)=>`<div class="exercise"><strong>${i===0?"0. ":""+i+". "}${e.name}</strong><div class="grid"><div class="field"><label for="r${i}">${e.warm?"Durata (minuti)":"Numero ripetizioni/tenute"}</label><input id="r${i}" type="number" min="1" max="60" value="${e.warm?2:e.reps}"></div><div class="field"><label for="s${i}">${e.warm?"Non applicabile":"Secondi per ripetizione"}</label><input id="s${i}" type="number" min="1" max="60" value="${e.warm?120:e.seconds}" ${e.warm?"disabled":""}></div></div></div>`).join("");
+ try{
+  const saved=JSON.parse(localStorage.getItem("trainingMattutinoSettings")||"null");
+  if(saved){
+   if(saved.rest)$("rest").value=saved.rest;
+   (saved.exercises||[]).forEach((v,i)=>{if($("r"+i)&&v.reps)$("r"+i).value=v.reps;if($("s"+i)&&v.seconds&&!exercises[i].warm)$("s"+i).value=v.seconds;});
+  }
+ }catch(err){}
+ $("settings").querySelectorAll("input").forEach(el=>el.addEventListener("input",saveSettings));
+ $("rest").addEventListener("input",saveSettings);
 }
 function voice(text){if(!window.speechSynthesis)return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="it-IT";u.rate=.84;let voices=speechSynthesis.getVoices();let it=voices.find(v=>v.lang.toLowerCase().startsWith("it"));if(it)u.voice=it;speechSynthesis.speak(u)}
 function numWord(n){return ["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici","tredici","quattordici","quindici","sedici","diciassette","diciotto","diciannove","venti"][n]||String(n)}
 function start(){
+ saveSettings();
  config=exercises.map((e,i)=>({...e,reps:e.warm?Number($("r0").value):Number($("r"+i).value),seconds:e.warm?Number($("r0").value)*60:Number($("s"+i).value)}));
  if(config.some(e=>!Number.isFinite(e.reps)||e.reps<1||!Number.isFinite(e.seconds)||e.seconds<1)){alert("Inserisci valori validi.");return}
  $("setup").classList.add("hidden");$("session").classList.remove("hidden");idx=0;setNo=1;loadExercise();
