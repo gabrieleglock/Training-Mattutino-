@@ -42,6 +42,7 @@ button.secondary{background:#31453a;color:#fff;border:1px solid #64796b;font-siz
  <h2 class="center" id="exerciseName"></h2>
  <div class="bigNum" id="number">1</div>
  <div class="phase" id="movement">PRONTO</div>
+ <button id="readyStart">SONO PRONTO – VIA</button>
  <div class="timer" id="clock">00:00</div>
  <div class="progress"><div class="bar" id="bar"></div></div>
  <div class="row"><button class="secondary" id="pause">PAUSA</button><button class="secondary" id="skip">SALTA</button></div>
@@ -78,16 +79,26 @@ function loadExercise(){
  clearInterval(tick);paused=false;let e=config[idx];phase="ready";rep=1;elapsed=0;
  $("exerciseName").textContent=e.name;$("setLabel").textContent=e.warm?"RISCALDAMENTO":`SERIE ${setNo} DI ${e.sets}`;
  $("number").textContent=e.warm?"": "1";$("number").style.display=e.warm?"none":"block";
- $("movement").textContent=e.warm?"": "PRONTO";$("clock").textContent=e.warm?"02:00":`${e.seconds} sec`;
+ $("movement").textContent=e.warm?"": "PRONTO";$("clock").textContent=e.warm?"02:00":`${e.seconds} sec`; $("readyStart").classList.remove("hidden"); $("readyStart").textContent="SONO PRONTO – VIA";
  $("bar").style.width="0%";voice("Quando sei pronto, premi inizia.");
  $("session").scrollIntoView({behavior:"smooth"});
 }
 function beginCycle(){
- let e=config[idx];phase="work";elapsed=0;rep=1;
- if(e.warm){voice("Iniziamo.");remaining=e.seconds;tick=setInterval(warmTick,1000);return}
- $("number").textContent="1";$("movement").textContent=e.hold?"MANTIENI":"SALE";
- voice(e.hold?"Uno. Mantieni.":"Uno… sale…");
- tick=setInterval(repTick,100);
+ if(phase!=="ready")return;
+ let e=config[idx]; phase="countdown"; $("readyStart").classList.add("hidden");
+ let n=3; $("movement").textContent=String(n); $("clock").textContent="Preparati";
+ voice("Tre");
+ let countdown=setInterval(()=>{
+   n--;
+   if(n>0){$("movement").textContent=String(n);voice(numWord(n));}
+   else{
+     clearInterval(countdown); phase="work"; elapsed=0; rep=1;
+     $("movement").textContent=e.warm?"":(e.hold?"MANTIENI":"SALE");
+     if(e.warm){voice("Via.");remaining=e.seconds;tick=setInterval(warmTick,1000);return;}
+     $("number").textContent="1"; voice(e.hold?"Uno. Mantieni.":"Uno… sale…");
+     tick=setInterval(repTick,100);
+   }
+ },1000);
 }
 let remaining=0;
 function repTick(){
@@ -113,13 +124,10 @@ function endSet(){
 function restTick(){if(paused)return;restLeft--;$("clock").textContent=restLeft+" s";$("bar").style.width=(1-restLeft/(Number($("rest").value)||40))*100+"%";if(restLeft<=0){clearInterval(tick);setNo++;loadExercise();}}
 $("begin").onclick=start;
 $("session").addEventListener("click",e=>{if(e.target.id==="movement"||e.target.id==="number")return});
-$("session").querySelector("#movement").addEventListener("click",()=>{if(phase==="ready")beginCycle()});
-$("session").querySelector("#number").addEventListener("click",()=>{if(phase==="ready")beginCycle()});
+$("readyStart").onclick=beginCycle;
 $("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"RIPRENDI":"PAUSA";if(paused)speechSynthesis.cancel()};
 $("skip").onclick=()=>{clearInterval(tick);idx++;setNo=1;if(idx>=config.length){$("session").classList.add("hidden");$("finish").classList.remove("hidden");}else loadExercise()};
-$("session").querySelector("#exerciseName").addEventListener("click",()=>{if(phase==="ready")beginCycle()});
-$("session").querySelector("#setLabel").addEventListener("click",()=>{if(phase==="ready")beginCycle()});
-$("session").querySelector("#clock").addEventListener("click",()=>{if(phase==="ready")beginCycle()});
+
 buildSettings();
 </script>
 </body></html>
