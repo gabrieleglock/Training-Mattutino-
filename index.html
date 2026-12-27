@@ -3,134 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101914">
-<title>Training Mattutino – Spalle</title>
+<meta name="theme-color" content="#111b15">
+<title>Training Mattutino</title>
 <style>
-:root{color-scheme:dark;--bg:#101914;--panel:#1b2922;--muted:#b7c5bc;--accent:#d7e8a4;--ink:#f4f7f2}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(160deg,#203329,#101914 60%);color:var(--ink);font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-main{max-width:620px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-h1{font-size:25px;margin:0}.tag{font-size:12px;color:#dce8d9;border:1px solid #53675a;border-radius:20px;padding:6px 10px}
-.card{background:rgba(27,41,34,.96);border:1px solid #405448;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 12px 30px #0003}
-.kicker{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-h2{font-size:23px;margin:8px 0 10px}p{line-height:1.45;color:#e0e8e1;margin:8px 0}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{background:#304238;border-radius:999px;padding:7px 11px;font-size:14px;color:#e9f1e8}
-.big{width:100%;border:0;border-radius:18px;background:var(--accent);color:#18231c;font-weight:800;font-size:25px;padding:21px 16px;margin-top:12px;min-height:76px}
-.secondary{background:#31453a;color:#f5f8f4;border:1px solid #64796b;font-size:17px;padding:14px;border-radius:14px;width:100%;margin-top:10px}
-.timer{font-size:64px;font-weight:800;text-align:center;letter-spacing:-2px;margin:14px 0;color:var(--accent);font-variant-numeric:tabular-nums}
-.progress{height:8px;background:#35463c;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:var(--accent);transition:width .3s}
-.small{font-size:14px;color:var(--muted)}.hidden{display:none!important}
-.exercise-art{height:150px;border-radius:15px;background:#25372d;display:flex;align-items:center;justify-content:center;margin:14px 0;overflow:hidden}
-.exercise-art svg{width:100%;height:100%;max-width:300px}
-.row{display:flex;gap:10px}.row>*{flex:1}
-#repNumber{font-size:clamp(110px,32vw,190px);font-weight:850;line-height:1;text-align:center;color:var(--accent);font-variant-numeric:tabular-nums;margin:28px 0 18px;min-height:1.05em}
-#workLabel{text-align:center;color:var(--muted);font-size:14px;min-height:1.4em}
-button:focus-visible{outline:3px solid white;outline-offset:3px}
-footer{text-align:center;color:#8fa196;font-size:12px;margin:22px 0}
+:root{color-scheme:dark;--bg:#111b15;--panel:#1d2c22;--line:#405548;--accent:#d9e9a7;--muted:#b7c5bc}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#263a2d,#101812 65%);color:#f4f7f2;font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:620px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}h1{font-size:25px;margin:0}.tag{font-size:12px;border:1px solid #53675a;border-radius:20px;padding:6px 10px;color:#dce8d9}
+.card{background:#1b2922;border:1px solid var(--line);border-radius:22px;padding:18px;margin:13px 0}
+h2{font-size:22px;margin:6px 0 12px}.muted{color:var(--muted);font-size:14px;line-height:1.4}
+.exercise{border:1px solid #405548;border-radius:15px;padding:13px;margin:10px 0}.exercise strong{display:block;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}
+input{width:100%;background:#101a14;border:1px solid #5a705f;border-radius:10px;padding:12px;color:#fff;font-size:19px;font-weight:700}
+.pill{display:inline-block;background:#304238;border-radius:30px;padding:7px 10px;font-size:13px;margin:3px}
+button{border:0;border-radius:16px;padding:18px 14px;font-size:20px;font-weight:800;width:100%;margin-top:10px;background:var(--accent);color:#18231c}
+button.secondary{background:#31453a;color:#fff;border:1px solid #64796b;font-size:16px;padding:13px}
+.hidden{display:none!important}.bigNum{font-size:clamp(120px,38vw,210px);font-weight:850;line-height:1;text-align:center;color:var(--accent);font-variant-numeric:tabular-nums;margin:24px 0}
+.phase{text-align:center;font-size:22px;font-weight:700;min-height:32px}.timer{text-align:center;font-size:48px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;margin:18px 0}
+.progress{height:8px;background:#35463c;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:var(--accent)}
+.row{display:flex;gap:9px}.row button{flex:1}
+.center{text-align:center}
 </style>
 </head>
-<body>
-<main>
-<header><h1>Training Mattutino</h1><span class="tag">ROUTINE DEL MATTINO</span></header>
-<section class="card" id="intro">
- <div class="kicker">Programma guidato</div>
- <h2>Spalle: stabilità e resistenza</h2>
- <p>Routine leggera e controllata. Esegui i movimenti senza dolore e senza arrivare allo sfinimento.</p>
- <div class="meta"><span class="pill">⏱ circa 15–20 min</span><span class="pill">🏋️ 1–2 kg al massimo</span><span class="pill">Riscaldamento + 6 esercizi</span></div>
- <p class="small">La guida usa la voce italiana disponibile sul tuo iPhone. Alza il volume prima di iniziare.</p>
- <button class="big" id="start">INIZIA LA SESSIONE</button>
+<body><main>
+<header><h1>Training Mattutino</h1><span class="tag">SPALLE</span></header>
+<section class="card" id="setup">
+ <h2>Impostazioni allenamento</h2>
+ <p class="muted">Imposta le ripetizioni e il tempo dell'intero ciclo salita + discesa per ogni esercizio. Il numero resta sullo schermo per tutta la ripetizione.</p>
+ <div id="settings"></div>
+ <div class="exercise">
+  <strong>Recupero tra le serie</strong>
+  <div class="field"><label for="rest">Secondi di recupero</label><input id="rest" type="number" min="5" max="180" value="40"></div>
+ </div>
+ <button id="begin">INIZIA</button>
 </section>
-<section class="card hidden" id="stage">
- <div class="kicker" id="stepLabel">FASE 0</div>
- <h2 id="name"></h2>
- <div class="exercise-art" id="art"></div>
- <p id="description"></p>
- <div class="meta" id="details"></div>
- <p id="cue"></p>
- <div id="repNumber" class="hidden">1</div>
- <div id="workLabel"></div>
- <div class="timer" id="timer">00:00</div>
+<section class="card hidden" id="session">
+ <div class="center muted" id="setLabel"></div>
+ <h2 class="center" id="exerciseName"></h2>
+ <div class="bigNum" id="number">1</div>
+ <div class="phase" id="movement">PRONTO</div>
+ <div class="timer" id="clock">00:00</div>
  <div class="progress"><div class="bar" id="bar"></div></div>
- <p class="small" id="status">Ascolta le istruzioni e preparati.</p>
- <button class="big" id="ready">SONO PRONTO – VIA</button>
- <div class="row"><button class="secondary" id="pause">PAUSA</button><button class="secondary" id="repeat">RIPETI ISTRUZIONI</button></div>
- <button class="secondary" id="next">SALTA / PROSEGUI</button>
+ <div class="row"><button class="secondary" id="pause">PAUSA</button><button class="secondary" id="skip">SALTA</button></div>
 </section>
-<section class="card hidden" id="done">
- <div class="kicker">Sessione completata</div><h2>Ottimo lavoro.</h2>
- <p>Hai terminato la routine. Se avverti dolore o fastidio persistente, interrompi.</p>
- <button class="big" onclick="location.reload()">RICOMINCIA</button>
+<section class="card hidden center" id="finish">
+ <h2>Allenamento completato</h2>
+ <p>Sessione terminata.</p>
+ <button onclick="location.reload()">FINE</button>
 </section>
-<footer>Routine generale • Adatta carichi e ampiezza al tuo comfort</footer>
 </main>
 <script>
-const items=[
- {n:"0. Riscaldamento",d:"In piedi, rilassa le spalle. Fai piccoli cerchi con le braccia, poi porta lentamente le scapole indietro e in basso. Respira regolarmente.",m:"2 minuti",w:"Nessun peso",kind:"time",secs:120,cues:["Cerchi piccoli e controllati.","Spalle lontane dalle orecchie.","Respira senza forzare."]},
- {n:"1. Alzate laterali",d:"In piedi, braccia lungo i fianchi. Solleva le braccia lateralmente fino a un'altezza comoda, poi scendi lentamente.",m:"2 serie × 10",w:"A corpo libero; poi 1 kg se facile",kind:"reps",sets:2,reps:10,rest:40,voice:["sale","scende"],prep:"Gomiti morbidi, polsi neutri. Non slanciare e non inarcare la schiena."},
- {n:"2. Alzate frontali alternate",d:"Porta un braccio alla volta in avanti fino all'altezza della spalla, poi abbassalo lentamente. Alterna i lati.",m:"2 serie × 10",w:"A corpo libero; poi 1 kg se facile",kind:"reps",sets:2,reps:10,rest:40,voice:["avanti","ritorna"],prep:"Alterna le braccia. Fermati all'altezza della spalla o prima."},
- {n:"3. Aperture posteriori",d:"Inclina il busto in avanti mantenendo la schiena neutra. Apri le braccia lateralmente e torna lentamente.",m:"2 serie × 10",w:"A corpo libero; poi 1 kg se facile",kind:"reps",sets:2,reps:10,rest:45,voice:["apri","chiudi"],prep:"Collo rilassato e schiena neutra. Apri senza strappare."},
- {n:"4. Rematore con appoggio",d:"Appoggia una mano a un supporto stabile. Con l'altra tira il manubrio verso il fianco, poi distendi lentamente. Cambia lato.",m:"2 serie × 10 per lato",w:"2 kg",kind:"reps",sets:2,reps:10,rest:45,voice:["tira","distendi"],prep:"Tira il gomito verso il fianco. Evita di ruotare il busto."},
- {n:"5. Rotazione esterna",d:"Tieni il gomito vicino al fianco, piegato a 90 gradi. Ruota lentamente l'avambraccio verso l'esterno e ritorna.",m:"2 serie × 12",w:"Senza peso",kind:"reps",sets:2,reps:12,rest:40,voice:["ruota fuori","ritorna"],prep:"Gomito fermo contro il fianco. Movimento piccolo e lento."},
- {n:"6. Tenuta isometrica",d:"Solleva il braccio senza peso e mantieni la posizione respirando normalmente. Abbassa prima di perdere il controllo.",m:"2 tenute × 20 secondi",w:"Senza peso",kind:"hold",sets:2,reps:20,rest:45,voice:["mantieni la posizione"],prep:"Braccio stabile, spalla rilassata. Respira normalmente."}
+const exercises=[
+ {name:"Riscaldamento",reps:1,seconds:120,sets:1,warm:true},
+ {name:"Alzate laterali",reps:10,seconds:6,sets:2},
+ {name:"Alzate frontali alternate",reps:10,seconds:6,sets:2},
+ {name:"Aperture posteriori",reps:10,seconds:6,sets:2},
+ {name:"Rematore con appoggio",reps:10,seconds:6,sets:2},
+ {name:"Rotazione esterna",reps:12,seconds:6,sets:2},
+ {name:"Tenuta isometrica",reps:2,seconds:20,sets:2,hold:true}
 ];
-let idx=0,set=1,phase="intro",interval=null,paused=false,rep=0,elapsed=0,remaining=0;
 const $=id=>document.getElementById(id);
-function speak(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="it-IT";u.rate=.88;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang.toLowerCase().startsWith("it")&&/female|alice|elsa|google italiano|paola/i.test(x.name))||vs.find(x=>x.lang.toLowerCase().startsWith("it"));if(v)u.voice=v;speechSynthesis.speak(u)}
-function art(){return `<svg viewBox="0 0 300 150" role="img" aria-label="Schema del movimento"><circle cx="150" cy="27" r="13" fill="#d7e8a4"/><path d="M150 42 L150 91 M150 53 L105 68 M150 53 L195 68 M150 91 L122 133 M150 91 L178 133" stroke="#d7e8a4" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M105 68 L84 42 M195 68 L216 42" stroke="#a9c5b0" stroke-width="7" stroke-linecap="round"/></svg>`}
-function load(){
- clearInterval(interval);phase="brief";let x=items[idx];$("stage").classList.remove("hidden");$("intro").classList.add("hidden");$("done").classList.add("hidden");
- $("stepLabel").textContent=idx===0?"FASE 0 • RISCALDAMENTO":`ESERCIZIO ${idx} DI 6 • SERIE ${set} DI ${x.sets}`;
- $("name").textContent=x.n;$("art").innerHTML=art();$("description").textContent=x.d;
- $("details").innerHTML=`<span class="pill">${x.m}</span><span class="pill">${x.w}</span>`;
- $("repNumber").classList.add("hidden");$("timer").classList.remove("hidden");$("workLabel").textContent="";
- $("timer").textContent=x.kind==="time"?"02:00":x.kind==="hold"?"00:20":`0/${x.reps}`;
- $("bar").style.width="0%";$("status").textContent="Ascolta la guida. Quando sei pronto, premi VIA.";
- $("cue").textContent=x.prep||x.cues[0];$("ready").textContent="SONO PRONTO – VIA";$("ready").disabled=false;
- speak(`${x.n}. ${x.d} Obiettivo: ${x.m}. Carico: ${x.w}. Quando sei pronto, premi il pulsante VIA.`);
+let config=[],idx=0,setNo=1,rep=1,elapsed=0,paused=false,phase="idle",tick=null,restLeft=0;
+function buildSettings(){
+ $("settings").innerHTML=exercises.map((e,i)=>`<div class="exercise"><strong>${i===0?"0. ":""+i+". "}${e.name}</strong><div class="grid"><div class="field"><label for="r${i}">${e.warm?"Durata (minuti)":"Numero ripetizioni/tenute"}</label><input id="r${i}" type="number" min="1" max="60" value="${e.warm?2:e.reps}"></div><div class="field"><label for="s${i}">${e.warm?"Non applicabile":"Secondi per ripetizione"}</label><input id="s${i}" type="number" min="1" max="60" value="${e.warm?120:e.seconds}" ${e.warm?"disabled":""}></div></div></div>`).join("");
 }
-function startPhase(){
- $("ready").disabled=true;speak("Tre. Due. Uno. Iniziamo.");let c=3;$("timer").textContent="0"+c;
- let count=setInterval(()=>{c--;if(c>0)$("timer").textContent="0"+c;else{clearInterval(count);beginExercise();}},1000);
+function voice(text){if(!window.speechSynthesis)return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="it-IT";u.rate=.84;let voices=speechSynthesis.getVoices();let it=voices.find(v=>v.lang.toLowerCase().startsWith("it"));if(it)u.voice=it;speechSynthesis.speak(u)}
+function numWord(n){return ["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici","tredici","quattordici","quindici","sedici","diciassette","diciotto","diciannove","venti"][n]||String(n)}
+function start(){
+ config=exercises.map((e,i)=>({...e,reps:e.warm?Number($("r0").value):Number($("r"+i).value),seconds:e.warm?Number($("r0").value)*60:Number($("s"+i).value)}));
+ if(config.some(e=>!Number.isFinite(e.reps)||e.reps<1||!Number.isFinite(e.seconds)||e.seconds<1)){alert("Inserisci valori validi.");return}
+ $("setup").classList.add("hidden");$("session").classList.remove("hidden");idx=0;setNo=1;loadExercise();
 }
-function beginExercise(){
- let x=items[idx];phase="work";remaining=x.kind==="time"?x.secs:x.kind==="hold"?x.reps:0;rep=0;elapsed=0;
- if(x.kind==="reps"){$("repNumber").classList.remove("hidden");$("repNumber").textContent="1";$("timer").classList.add("hidden");$("description").classList.add("hidden");$("art").classList.add("hidden");$("details").classList.add("hidden");$("cue").classList.add("hidden");$("workLabel").textContent="";$("status").textContent="";}
- else $("status").textContent=x.kind==="time"?"Riscaldamento in corso":"Mantieni la posizione";
- if(x.kind==="reps")speak("Inizia. Uno. "+x.voice.join("… ") );
- else speak(x.cues[0]);
- interval=setInterval(()=>{
-  if(paused)return;
-  if(x.kind==="time"||x.kind==="hold"){
-   remaining--;let mm=String(Math.floor(remaining/60)).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");$("timer").textContent=mm+":"+ss;
-   $("bar").style.width=(100*(1-remaining/(x.kind==="time"?x.secs:x.reps)))+"%";
-   if(remaining%20===0&&x.kind==="time")speak(x.cues[Math.floor((x.secs-remaining)/20)%x.cues.length]);
-   if(remaining<=0)finishSet();
-  }else{
-   elapsed++;
-   if(elapsed===2)speak(x.voice[1]);
-   if(elapsed>=4){rep++;elapsed=0;if(rep>=x.reps)finishSet();else{$("repNumber").textContent=String(rep+1);speak(`${italianNumber(rep+1)}. ${x.voice.join("… ")}`);}}
-   $("bar").style.width=(100*(rep+elapsed/4)/x.reps)+"%";
-  }
- },1000);
+function loadExercise(){
+ clearInterval(tick);paused=false;let e=config[idx];phase="ready";rep=1;elapsed=0;
+ $("exerciseName").textContent=e.name;$("setLabel").textContent=e.warm?"RISCALDAMENTO":`SERIE ${setNo} DI ${e.sets}`;
+ $("number").textContent=e.warm?"": "1";$("number").style.display=e.warm?"none":"block";
+ $("movement").textContent=e.warm?"": "PRONTO";$("clock").textContent=e.warm?"02:00":`${e.seconds} sec`;
+ $("bar").style.width="0%";voice("Quando sei pronto, premi inizia.");
+ $("session").scrollIntoView({behavior:"smooth"});
 }
-function italianNumber(n){return ["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici","tredici","quattordici","quindici"][n]||String(n)}
-function finishSet(){
- clearInterval(interval);let x=items[idx];phase="rest";
- $("ready").disabled=true;$("ready").textContent="ATTENDI IL RECUPERO";
- if(x.kind==="time"){advance();return;}
- if(set>=x.sets){speak("Serie completata.");set=1;advance();return;}
- let r=x.rest;$("status").textContent="Recupero: riposa. Il conto alla rovescia è solo visivo.";
- $("timer").classList.remove("hidden");$("repNumber").classList.add("hidden");$("timer").textContent="00:"+String(r).padStart(2,"0");$("bar").style.width="0%";
- speak(`Serie ${set} completata. Recupera. Per la prossima serie: ${x.prep||x.cues.join(" ")}`);
- interval=setInterval(()=>{if(paused)return;r--;$("timer").textContent="00:"+String(r).padStart(2,"0");$("bar").style.width=(100*(x.rest-r)/x.rest)+"%";if(r<=0){clearInterval(interval);set++;load();}},1000);
+function beginCycle(){
+ let e=config[idx];phase="work";elapsed=0;rep=1;
+ if(e.warm){voice("Iniziamo.");remaining=e.seconds;tick=setInterval(warmTick,1000);return}
+ $("number").textContent="1";$("movement").textContent=e.hold?"MANTIENI":"SALE";
+ voice(e.hold?"Uno. Mantieni.":"Uno… sale…");
+ tick=setInterval(repTick,100);
 }
-function advance(){idx++;if(idx>=items.length){$("stage").classList.add("hidden");$("done").classList.remove("hidden");speak("Sessione completata. Ottimo lavoro.");}else load();}
-$("start").onclick=()=>load();
-$("ready").onclick=()=>{if(phase==="brief")startPhase();};
-$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"RIPRENDI":"PAUSA";if(paused){speechSynthesis.cancel();$("status").textContent="In pausa";}else $("status").textContent="Sessione ripresa";};
-$("repeat").onclick=()=>{let x=items[idx];speak(`${x.n}. ${x.d} ${x.prep||x.cues.join(" ")}`);};
-$("next").onclick=()=>{clearInterval(interval);speechSynthesis.cancel();if(idx===0){idx=1;set=1;load();}else if(set<items[idx].sets){set++;load();}else{set=1;advance();}};
+let remaining=0;
+function repTick(){
+ if(paused)return;let e=config[idx];elapsed+=.1;
+ let half=e.seconds/2;
+ if(e.hold){$("movement").textContent="MANTIENI";$("bar").style.width=(elapsed/e.seconds*100)+"%";}
+ else if(elapsed<half){$("movement").textContent="SALE";}
+ else {$("movement").textContent="SCENDE";}
+ if(Math.abs(elapsed-half)<.055&&!e.hold)voice("Scende.");
+ $("clock").textContent=`${Math.max(0,e.seconds-elapsed).toFixed(1)} s`;
+ $("bar").style.width=(elapsed/e.seconds*100)+"%";
+ if(elapsed>=e.seconds){
+  if(e.hold){rep++;if(rep>e.reps){endSet();return;}elapsed=0;$("number").textContent=String(rep);voice(numWord(rep)+". Mantieni.");}
+  else {rep++;if(rep>e.reps){endSet();return;}elapsed=0;$("number").textContent=String(rep);$("movement").textContent="SALE";voice(numWord(rep)+". Sale.");}
+ }
+}
+function warmTick(){if(paused)return;remaining--;$("clock").textContent=`${String(Math.floor(remaining/60)).padStart(2,"0")}:${String(remaining%60).padStart(2,"0")}`;$("bar").style.width=(1-remaining/config[idx].seconds)*100+"%";if(remaining<=0)endSet();}
+function endSet(){
+ clearInterval(tick);let e=config[idx];phase="rest";voice("Serie completata.");
+ if(setNo<e.sets){restLeft=Number($("rest").value)||40;$("movement").textContent="RECUPERO";$("number").style.display="none";$("clock").textContent=restLeft+" s";$("bar").style.width="0%";tick=setInterval(restTick,1000);}
+ else {setNo=1;idx++;if(idx>=config.length){$("session").classList.add("hidden");$("finish").classList.remove("hidden");voice("Allenamento completato.");}else loadExercise();}
+}
+function restTick(){if(paused)return;restLeft--;$("clock").textContent=restLeft+" s";$("bar").style.width=(1-restLeft/(Number($("rest").value)||40))*100+"%";if(restLeft<=0){clearInterval(tick);setNo++;loadExercise();}}
+$("begin").onclick=start;
+$("session").addEventListener("click",e=>{if(e.target.id==="movement"||e.target.id==="number")return});
+$("session").querySelector("#movement").addEventListener("click",()=>{if(phase==="ready")beginCycle()});
+$("session").querySelector("#number").addEventListener("click",()=>{if(phase==="ready")beginCycle()});
+$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"RIPRENDI":"PAUSA";if(paused)speechSynthesis.cancel()};
+$("skip").onclick=()=>{clearInterval(tick);idx++;setNo=1;if(idx>=config.length){$("session").classList.add("hidden");$("finish").classList.remove("hidden");}else loadExercise()};
+$("session").querySelector("#exerciseName").addEventListener("click",()=>{if(phase==="ready")beginCycle()});
+$("session").querySelector("#setLabel").addEventListener("click",()=>{if(phase==="ready")beginCycle()});
+$("session").querySelector("#clock").addEventListener("click",()=>{if(phase==="ready")beginCycle()});
+buildSettings();
 </script>
-</body>
-</html>
+</body></html>
